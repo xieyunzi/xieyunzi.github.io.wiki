@@ -49,3 +49,8 @@ sniff DNS query from DNS server
 >>> r.summary()
 ...
 ```
+
+## tutorial
+- https://null-byte.wonderhowto.com/how-to/build-man-middle-tool-with-scapy-and-python-0163525/
+- https://null-byte.wonderhowto.com/how-to/build-dns-packet-sniffer-with-scapy-and-python-0163601/
+- https://null-byte.wonderhowto.com/how-to/build-stealth-port-scanner-with-scapy-and-python-0164779/
