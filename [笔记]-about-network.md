@@ -24,3 +24,12 @@ The non-blocking tcp server can be implemented as follows:
 - For close events, remove the file descriptor from the epoll instance
 
 https://techtake.info/2016/09/19/non-blocking-tcp-server-explained/
+
+## 本机开放的端口
+
+```
+# linux
+netstat -tanp | grep LISTEN
+# mac
+netstat -tan | grep LISTEN
+```
