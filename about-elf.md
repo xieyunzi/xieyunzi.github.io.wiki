@@ -33,6 +33,7 @@ ELF Header:
 
 ## references:
 
+- http://man7.org/linux/man-pages/man5/elf.5.html
 - https://en.wikipedia.org/wiki/Executable_and_Linkable_Format
 - http://www.sco.com/developers/gabi/1998-04-29/ch4.eheader.html
 - https://github.com/torvalds/linux/blob/master/include/uapi/linux/elf.h
