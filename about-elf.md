@@ -6,3 +6,4 @@
 - https://github.com/torvalds/linux/blob/master/include/uapi/linux/elf.h
 - https://github.com/torvalds/linux/blob/master/tools/objtool/elf.c
 - https://sourceware.org/elfutils
+- https://www.gnu.org/software/binutils
