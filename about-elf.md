@@ -32,6 +32,7 @@ ELF Header:
 ```
 ## how programs get run
 
+- https://en.wikipedia.org/wiki/Exec_(system_call)
 - [Starting a process](http://www.bottomupcs.com/starting_a_process.xhtml)
 - [How programs get run](https://lwn.net/Articles/630727/)
 - [How programs get run: ELF binaries](https://lwn.net/Articles/631631/)
