@@ -30,6 +30,11 @@ ELF Header:
   Number of section headers:         30
   Section header string table index: 29
 ```
+## how programs get run
+
+- [Starting a process](http://www.bottomupcs.com/starting_a_process.xhtml)
+- [How programs get run](https://lwn.net/Articles/630727/)
+- [How programs get run: ELF binaries](https://lwn.net/Articles/631631/)
 
 ## references:
 
