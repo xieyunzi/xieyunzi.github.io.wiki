@@ -19,3 +19,4 @@ Format specific information:
 
 - https://www.ibm.com/support/knowledgecenter/en/linuxonibm/com.ibm.linux.z.ldva/ldva_r_qemu-imgCommand.html
 - https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/5/html/virtualization/sect-virtualization-tips_and_tricks-using_qemu_img
+- https://stackoverflow.com/questions/13982478/what-is-file-hole-and-how-can-it-be-used
