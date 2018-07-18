@@ -1,4 +1,4 @@
-## get python import paths
+## get python import search paths
 
 ```bash
 # https://docs.python.org/3/library/sys.html#sys.path
