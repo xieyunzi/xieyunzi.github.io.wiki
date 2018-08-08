@@ -8,10 +8,15 @@
   - `i args`
 - `whatis <variable> or ptype <variable>` 查看变量类型
 - call
+- print
+- set
 - watch
   - [show can-use-hw-watchpoints](https://stackoverflow.com/questions/58851/can-i-set-a-breakpoint-on-memory-access-in-gdb)
+- commands
+- list
+- help
 
 ## ref
 
 - https://segmentfault.com/a/1190000003733061
-- https://segmentfault.com/a/1190000005718889
+- https://segmentfault.com/a/1190000005367875
