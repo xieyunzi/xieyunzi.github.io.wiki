@@ -18,5 +18,5 @@
 
 ## ref
 
-- https://segmentfault.com/a/1190000003733061
-- https://segmentfault.com/a/1190000005367875
+- [linux gdb调试器用法全面解析](https://segmentfault.com/a/1190000003733061)
+- [GDB 自动化操作的技术](https://segmentfault.com/a/1190000005367875)
