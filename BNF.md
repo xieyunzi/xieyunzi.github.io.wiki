@@ -1,8 +1,9 @@
 ## regular expressions
 
-```
 BNF Grammar of Regular Expressions
 Following the precedence rules given previously, a BNF grammar for Perl-style regular expressions can be constructed as follows.
+
+```
 <RE>	::=	<union> | <simple-RE>
 <union>	::=	<RE> "|" <simple-RE>
 <simple-RE>	::=	<concatenation> | <basic-RE>
