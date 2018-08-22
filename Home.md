@@ -5,6 +5,6 @@ Welcome to the xieyunzi.github.io wiki!
 
 ## 修习中的工具库:
 
-- gdb
+- gdb 终于获得实践中的掌控感, 2018/08/23 debug coreutils 斩获
 - gpg
 - make
