@@ -6,6 +6,7 @@
 - info
   - `i locals`
   - `i args`
+  - `i sharedlibrary`
 - `whatis <variable> or ptype <variable>` 查看变量类型
 - call
 - print
@@ -15,6 +16,8 @@
 - commands
 - list
 - help
+- save
+  - `save br .gdb-br`
 
 ## ref
 
