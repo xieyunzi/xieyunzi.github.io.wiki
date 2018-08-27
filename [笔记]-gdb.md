@@ -7,6 +7,17 @@
   - `i locals`
   - `i args`
   - `i sharedlibrary`
+  - `i symbol getenv`
+
+    ```gdb
+    >>> i symbol getenv
+    getenv in section .text of /lib/x86_64-linux-gnu/libc.so.6
+    >>> p getenv
+    $7 = {<text variable, no debug info>} 0x7ffff7a6f090 <__GI_getenv>
+    >>> p __GI_getenv
+    $8 = {char *(const char *)} 0x7ffff7a6f090 <__GI_getenv>
+    ```
+  - https://sourceware.org/gdb/onlinedocs/gdb/Symbols.html
 - `whatis <variable> or ptype <variable>` 查看变量类型
 - call
 - print
