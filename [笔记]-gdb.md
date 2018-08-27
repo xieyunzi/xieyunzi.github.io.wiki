@@ -22,6 +22,7 @@
 - call
 - print
 - set
+  - `set variable <variable> <value>` 修改变量
 - watch
   - [show can-use-hw-watchpoints](https://stackoverflow.com/questions/58851/can-i-set-a-breakpoint-on-memory-access-in-gdb)
 - commands
