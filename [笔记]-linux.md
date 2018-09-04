@@ -8,3 +8,9 @@
     $ findmnt -T /
     TARGET SOURCE                       FSTYPE OPTIONS
     /      /dev/mapper/vagrant--vg-root ext4   rw,relatime,errors=remount-ro,data=ordered
+
+### [get mounted file systems](https://unix.stackexchange.com/questions/24182/how-to-get-the-complete-and-exact-list-of-mounted-filesystems-in-linux)
+
+    $ cat /proc/mounts
+    sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
+    proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
