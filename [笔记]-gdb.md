@@ -33,5 +33,6 @@
 
 ## ref
 
+- https://gist.github.com/williballenthin/8bd6e29ad8504b9cb308039f675ee889
 - [linux gdb调试器用法全面解析](https://segmentfault.com/a/1190000003733061)
 - [GDB 自动化操作的技术](https://segmentfault.com/a/1190000005367875)
