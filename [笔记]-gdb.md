@@ -1,5 +1,8 @@
 ## commands
 
+- step
+- next
+- nexti
 - break
   - `b <function name>` 设置断点
   - `b *<address>` 设置内存地址断点, 例: `b *main+4`, `b *0x0000666`
@@ -37,3 +40,4 @@
 - [linux gdb调试器用法全面解析](https://segmentfault.com/a/1190000003733061)
 - [GDB 自动化操作的技术](https://segmentfault.com/a/1190000005367875)
 - https://unprovable.github.io/jekyll/update/2017/03/11/GDB-Cheatsheet.html
+- https://www.recurse.com/blog/7-understanding-c-by-learning-assembly
