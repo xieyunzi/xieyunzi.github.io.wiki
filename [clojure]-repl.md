@@ -56,3 +56,14 @@ repl=> (map first (ns-publics (the-ns 'clojure.repl)))
 repl=> (sort (map first (ns-publics (the-ns 'clojure.repl))))
 (apropos demunge dir dir-fn doc find-doc pst root-cause set-break-handler! source source-fn stack-element-str thread-stopper)
 ```
+
+```clojure
+repl=> (first "ok")
+\o
+repl=> (.invoke first "ok")
+\o
+repl=> (first [1 2 3])
+1
+repl=> (.invoke first [1 2 3])
+1
+```
