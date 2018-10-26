@@ -57,6 +57,7 @@ repl=> (sort (map first (ns-publics (the-ns 'clojure.repl))))
 (apropos demunge dir dir-fn doc find-doc pst root-cause set-break-handler! source source-fn stack-element-str thread-stopper)
 ```
 
+https://kotka.de/blog/2012/06/Did_you_know_IX.html
 ```clojure
 repl=> (first "ok")
 \o
