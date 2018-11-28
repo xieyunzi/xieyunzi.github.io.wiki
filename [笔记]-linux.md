@@ -14,3 +14,10 @@
     $ cat /proc/mounts
     sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
     proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+
+### Basic form of shell:
+
+    while (read command) {
+      parse command
+      execute command
+    }
