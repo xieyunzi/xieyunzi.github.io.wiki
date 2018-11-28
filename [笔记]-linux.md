@@ -21,3 +21,13 @@
       parse command
       execute command
     }
+
+### What is a shell?
+
+- The user interface to the operating system
+- Functionality:
+  - Execute other programs
+  - Manage files
+  - Manage processes
+- A program like any other
+- Executed when you log on
