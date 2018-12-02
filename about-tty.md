@@ -65,3 +65,4 @@ Update: If you want to close the original session you need to close all file han
 - https://www.isi.edu/~yuri/dupx/
 - https://github.com/xbalabala/ttylogger
 - https://github.com/jerome-pouiller/reredirect/
+- https://github.com/xbalabala/ttyrpld
