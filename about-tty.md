@@ -59,3 +59,7 @@ lrwx—— 1 rjc rjc 64 2008-02-27 15:32 2 -> /dev/pts/5
 Typing more data in to cat results in the file /tmp/foo3 being appended to.
 
 Update: If you want to close the original session you need to close all file handles for it, open a new device that can be the controlling tty, and then call setsid().
+
+## others
+
+- https://www.isi.edu/~yuri/dupx/
