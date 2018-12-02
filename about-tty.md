@@ -63,3 +63,4 @@ Update: If you want to close the original session you need to close all file han
 ## others
 
 - https://www.isi.edu/~yuri/dupx/
+- https://github.com/xbalabala/ttylogger
