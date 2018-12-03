@@ -66,4 +66,5 @@ Update: If you want to close the original session you need to close all file han
 - https://github.com/xbalabala/ttylogger
 - https://github.com/jerome-pouiller/reredirect/
 - https://github.com/xbalabala/ttyrpld
-- linux: `man 4 ptmx`, `man 4 pts`, `man stty`
+- linux: `man 4 ptmx`, `man 4 pts` - ptmx, pts - pseudoterminal master and slave
+- linux: `man stty` - change and print terminal line settings
