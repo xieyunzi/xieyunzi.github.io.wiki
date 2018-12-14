@@ -60,6 +60,31 @@ Typing more data in to cat results in the file /tmp/foo3 being appended to.
 
 Update: If you want to close the original session you need to close all file handles for it, open a new device that can be the controlling tty, and then call setsid().
 
+
+***
+
+## [what-is-stored-in-dev-pts-files-and-can-we-open-them](https://unix.stackexchange.com/questions/93531/what-is-stored-in-dev-pts-files-and-can-we-open-them/93640)
+
+Nothing is stored in `/dev/pts`. This filesystem lives purely in memory.
+
+Entries in `/dev/pts` are [pseudo-terminals](https://en.wikipedia.org/wiki/Pseudo_terminal) (pty for short). Unix kernels have a generic notion of [terminals](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap11.html#tag_11). A terminal provides a way for applications to display output and to receive input through a [terminal device](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap03.html#tag_03_390). A process may have a *[controlling terminal](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap03.html#tag_03_114)* — for a text mode application, this is how it interacts with the user.
+
+Terminals can be either hardware terminals (“tty”, short for “teletype”) or pseudo-terminals (“pty”). Hardware terminals are connected over some interface such as a serial port (`ttyS0`, …) or USB (`ttyUSB0`, …) or over a PC screen and keyboard (`tty1`, …). Pseudo-terminals are provided by a terminal emulator, which is an application. Some types of pseudo-terminals are:
+
+ * GUI applications such as xterm, gnome-terminal, konsole, … transform keyboard and mouse events into text input and display output graphically in some font.
+ * Multiplexer applications such as screen and tmux relay input and output from and to another terminal, to decouple text mode applications from the actual terminal.
+ * Remote shell applications such as sshd, telnetd, rlogind, … relay input and output between a remote terminal on the client and a pty on the server.
+
+If a program opens a terminal for writing, the output from that program appears on the terminal. It is common to have several programs outputting to a terminal at the same time, though this can be confusing at times as there is no way to tell which part of the output came from which program. Background processes that try to write to their controlling terminal may be [automatically suspended by a SIGTTOU signal](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap11.html#tag_11_01_04).
+
+If a program opens a terminal for reading, the input from the user is passed to that program. If multiple programs are reading from the same terminal, each character is routed independently to one of the programs; this is not recommended. Normally there is only a single program actively reading from the terminal at a given time; programs that try to read from their controlling terminal while they are not in the [foreground](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap03.html#tag_03_183) are [automatically suspended by a SIGTTIN signal](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/xbd_chap11.html#tag_11_01_04).
+
+To experiment, run `tty` in a terminal to see what the terminal device is. Let's say it's `/dev/pts/42`. In a shell in another terminal, run `echo hello >/dev/pts/42`: the string `hello` will be displayed on the other terminal. Now run `cat /dev/pts/42` and type in the other terminal. To kill that `cat` command (which will make the other terminal hard to use), press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+
+Writing to another terminal is occasionally useful to display a notification; for example the [`write`](http://www.freebsd.org/cgi/man.cgi?query=write&sektion=1) command does that. Reading from another terminal is not normally done.
+
+***
+
 ## others
 
 - https://www.isi.edu/~yuri/dupx/
@@ -68,4 +93,3 @@ Update: If you want to close the original session you need to close all file han
 - https://github.com/xbalabala/ttyrpld
 - linux: `man 4 ptmx`, `man 4 pts` - ptmx, pts - pseudoterminal master and slave
 - linux: `man stty` - change and print terminal line settings
-- https://unix.stackexchange.com/questions/93531/what-is-stored-in-dev-pts-files-and-can-we-open-them/93640
