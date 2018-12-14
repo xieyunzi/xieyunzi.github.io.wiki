@@ -68,3 +68,4 @@ Update: If you want to close the original session you need to close all file han
 - https://github.com/xbalabala/ttyrpld
 - linux: `man 4 ptmx`, `man 4 pts` - ptmx, pts - pseudoterminal master and slave
 - linux: `man stty` - change and print terminal line settings
+- https://unix.stackexchange.com/questions/93531/what-is-stored-in-dev-pts-files-and-can-we-open-them/93640
