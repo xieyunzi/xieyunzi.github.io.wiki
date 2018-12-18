@@ -163,3 +163,4 @@ To play with other line disciplines:
 - https://github.com/xbalabala/ttyrpld
 - linux: `man 4 ptmx`, `man 4 pts` - ptmx, pts - pseudoterminal master and slave
 - linux: `man stty` - change and print terminal line settings
+- http://poincare.matf.bg.ac.rs/~ivana/courses/ps/sistemi_knjige/pomocno/apue/APUE/0201433079/ch18.html
