@@ -1,7 +1,13 @@
-```
-Complete List of ASCii codes
+## Convert decimal to hexadecimal in UNIX shell script
 
-		symbol
+```
+echo "obase=16; 34" | bc
+printf "%x\n" 34
+```
+
+## Complete List of ASCii codes
+
+```
 ascii code	0	NULL	(Null character)
 ascii code	1	SOH	(Start of Header)
 ascii code	2	STX	(Start of Text)
