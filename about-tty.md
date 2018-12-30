@@ -164,3 +164,5 @@ To play with other line disciplines:
 - linux: `man 4 ptmx`, `man 4 pts` - ptmx, pts - pseudoterminal master and slave
 - linux: `man stty` - change and print terminal line settings
 - http://poincare.matf.bg.ac.rs/~ivana/courses/ps/sistemi_knjige/pomocno/apue/APUE/0201433079/ch18.html
+- https://unix.stackexchange.com/questions/213799/can-bash-write-to-its-own-input-stream
+- http://www.humbug.in/2010/utility-to-send-commands-or-data-to-other-terminals-ttypts/
