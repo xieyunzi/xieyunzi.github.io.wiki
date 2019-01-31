@@ -1,0 +1,9 @@
+## 启动参数
+
+```
+# run
+java "-javaagent:/Applications/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=63206:/Applications/IntelliJ IDEA CE.app/Contents/bin" -Dfile.encoding=UTF-8 -classpath "" com.xxx.ServerApplication
+
+# debug
+java -agentlib:jdwp=transport=dt_socket,address=127.0.0.1:63245,suspend=y,server=n -javaagent:$HOME/Library/Caches/IdeaIC2018.2/captureAgent/debugger-agent.jar=file:/private/var/folders/2w/tt1p_4td3yq9xlbl7c2t4jn00000gn/T/capture.props -Dfile.encoding=UTF-8 -classpath "" com.xxx.ServerApplication
+```
