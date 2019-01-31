@@ -9,7 +9,8 @@ java "-javaagent:/Applications/IntelliJ IDEA CE.app/Contents/lib/idea_rt.jar=632
 # debug
 java -agentlib:jdwp=transport=dt_socket,address=127.0.0.1:63245,suspend=y,server=n -javaagent:$HOME/Library/Caches/IdeaIC2018.2/captureAgent/debugger-agent.jar=file:/private/var/folders/2w/tt1p_4td3yq9xlbl7c2t4jn00000gn/T/capture.props -Dfile.encoding=UTF-8 -classpath "xxx:current-full-path/target/classes:xxx" com.xxx.ServerApplication
 ```
-[Java Debug Wire Protocol (JDWP)](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/introclientissues005.html)
+- [Java Debug Wire Protocol (JDWP)](https://docs.oracle.com/javase/8/docs/technotes/guides/troubleshoot/introclientissues005.html)
+- [4 free ways to hot-swap code on the JVM](https://sites.google.com/a/athaydes.com/renato-athaydes/posts/4freewaystohot-swapcodeonthejvm)
 
 ### 打包的可执行 jar
 
