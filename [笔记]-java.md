@@ -17,3 +17,11 @@ java -agentlib:jdwp=transport=dt_socket,address=127.0.0.1:63245,suspend=y,server
 ```
 java -jar target/xxx-1.0-SNAPSHOT.jar
 ```
+
+### How to view annotation of java classfile via command line?
+
+```
+javap -v java.lang.String | grep -A 2 RuntimeVisibleAnnotations
+```
+
+https://stackoverflow.com/questions/3933119/how-to-view-annotation-of-java-classfile-via-command-line
