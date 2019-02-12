@@ -18,10 +18,41 @@ java -agentlib:jdwp=transport=dt_socket,address=127.0.0.1:63245,suspend=y,server
 java -jar target/xxx-1.0-SNAPSHOT.jar
 ```
 
-### How to view annotation of java classfile via command line?
+## How to view annotation of java classfile via command line?
 
 ```
 javap -v java.lang.String | grep -A 2 RuntimeVisibleAnnotations
 ```
 
 https://stackoverflow.com/questions/3933119/how-to-view-annotation-of-java-classfile-via-command-line
+
+## java
+
+- concepts
+  - annotation
+  - javac javap
+  - lambda
+  - aop
+
+- libraries
+  - aspectj
+  - alibaba.arthas
+  - akka (scala)
+  - dropwizard.metrics
+  - failsafe (retries, circuit breaker, fallback)
+  - feign
+  - google guava collection
+  - tracing
+    - opentracing
+    - spring cloud sleuth
+  - spring framework
+  - jetty
+  - netty
+  - netflix
+    - eureka (service registry, middle-tier load balance)
+    - ribbon (client load balance)
+    - zuul (gateway)
+  - vavr
+  - resilience4j (hystrix)
+  - rxjava
+  - zookeeper
