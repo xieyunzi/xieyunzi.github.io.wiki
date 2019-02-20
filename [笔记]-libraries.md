@@ -17,6 +17,10 @@
     - iproute2 (ss ip arp nstat)
     - [deprecated] net-tools (netstat ifconfig)
   - tcp-udp
+    - c
+      - libevent
+      - libuv
+      - zeromq (nanomsg)
     - java
       - netty
     - clojure
@@ -30,8 +34,13 @@
       - aleph
   - rpc
     - thrift
-    - protobuf
     - grpc
+    - serialize
+      - json
+      - msgpack
+      - protobuf
+    - java
+      - dubbo
 - logging
   - java
     - slf4j
@@ -40,3 +49,7 @@
 - env
   - clojure
     - environ
+- message queue
+  - kafka
+  - rocketmq
+  - rabbitmq
