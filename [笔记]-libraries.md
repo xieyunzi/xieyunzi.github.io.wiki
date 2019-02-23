@@ -53,3 +53,8 @@
   - kafka
   - rocketmq
   - rabbitmq
+
+## 记录
+
+- 读了 msgpack-c 解析原始包的代码 20190204
+- 读了 curl 解析 http 原始包的代码 20190204
