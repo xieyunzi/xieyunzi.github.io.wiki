@@ -13,6 +13,11 @@
 ## 项目无关问题
 
 - 单个虚拟机(vm、进程)的内存使用
+- https://github.com/0xAX/asm
+- java
+  - https://asm.ow2.io
+  - https://www.benf.org/other/cfr/
+  - https://bytebuddy.net/
 
 ## 一些概念
 
