@@ -1,3 +1,21 @@
+## 相关技术
+
+- tmux
+  - tty
+    - forkpty, openpty
+      - /dev/ptmx
+      - /dev/ttys
+    - ncurses
+  - misc
+    - $TERM
+    - terminfo(5)
+    - infocmp
+    - https://github.com/tmux/tmux/wiki/FAQ
+- windows manager
+  - awesome
+  - i3
+  - chunkwm (mac os)
+
 ## 笔记
 
 tmux 是至少有两个进程(server, client)，事件驱动的，与 tty 有交互的程序，用 gdb 调试不方便。
