@@ -1,0 +1,17 @@
+- protocol
+  - http[s]
+  - socks5
+  - ss
+  - ip layer
+- app
+  - surge
+    - [Surge 原理与实现](https://medium.com/@Blankwonder/surge-%E5%8E%9F%E7%90%86%E4%B8%8E%E5%AE%9E%E7%8E%B0-8aa3304fb3bb)
+      - Surge Proxy Server
+        - for http[s] proxy
+        - "基本上等同于一个不带 cache 的 squid"
+      - DNS Client
+        - "差不多是个 mini 版本的 dnsmasq"
+      - Surge TUN Interface
+        - "核心原理就是通过一个 Surge 内部的 TCP stack，将 IP Packet 中的 TCP 数据提取出来，再重新用 Proxy 进行请求（或者直接连接对应的服务器），再将返回的数据重新封装成 IP Packet。"
+      - IP Layer DNS Forwarder
+        - "这个组件配合 TUN Interface 使用，会将收到 DNS 的 IP Packet，进行简单改动后直接转发给 upstream DNS。"
