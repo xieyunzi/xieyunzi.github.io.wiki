@@ -2,7 +2,6 @@
   - http[s]
   - socks5
   - ss
-  - ip layer
 - app
   - surge
     - [Surge 原理与实现](https://medium.com/@Blankwonder/surge-%E5%8E%9F%E7%90%86%E4%B8%8E%E5%AE%9E%E7%8E%B0-8aa3304fb3bb)
@@ -15,3 +14,10 @@
         - "核心原理就是通过一个 Surge 内部的 TCP stack，将 IP Packet 中的 TCP 数据提取出来，再重新用 Proxy 进行请求（或者直接连接对应的服务器），再将返回的数据重新封装成 IP Packet。"
       - IP Layer DNS Forwarder
         - "这个组件配合 TUN Interface 使用，会将收到 DNS 的 IP Packet，进行简单改动后直接转发给 upstream DNS。"
+- tun/tap
+  - https://www.kernel.org/doc/Documentation/networking/tuntap.txt
+  - https://github.com/OpenVPN/openvpn/blob/master/src/openvpn/tun.c
+  - https://github.com/LaKabane/libtuntap
+  - mac os
+    - https://github.com/songgao/water/issues/3#issuecomment-158704536
+    - http://newosxbook.com/src.jl?tree=listings&file=17-15-utun.c#main
