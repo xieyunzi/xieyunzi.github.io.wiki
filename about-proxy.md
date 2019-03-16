@@ -1,3 +1,5 @@
+## 😁
+
 - protocol
   - http[s]
   - socks5
@@ -21,3 +23,54 @@
   - mac os
     - https://github.com/songgao/water/issues/3#issuecomment-158704536
     - http://newosxbook.com/src.jl?tree=listings&file=17-15-utun.c#main
+
+## (ಥ _ ಥ)
+
+on mac os
+
+```
+$ ifconfig
+utun0: flags=8051<UP,POINTOPOINT,RUNNING,MULTICAST> mtu 2000
+        inet6 fe80::ff2c:5c9a:3099:b1e2%utun0 prefixlen 64 scopeid 0x6
+        nd6 options=201<PERFORMNUD,DAD>
+utun1: flags=80d1<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST> mtu 1287
+        inet 172.30.97.78 --> 172.30.97.78 netmask 0xffff0000
+
+$ netstat -rn
+Routing tables
+
+Internet:
+Destination        Gateway            Flags        Refs      Use   Netif Expire
+default            192.168.51.1       UGSc           71        0     en0
+10.0.31/24         172.30.97.78       UGSc            0        0   utun1
+10.0.32/19         172.30.97.78       UGSc            0        0   utun1
+10.0.64/18         172.30.97.78       UGSc            0        0   utun1
+10.0.128/17        172.30.97.78       UGSc            0        0   utun1
+10.1/16            172.30.97.78       UGSc            0        0   utun1
+10.2/15            172.30.97.78       UGSc            0        0   utun1
+10.4/14            172.30.97.78       UGSc            0        0   utun1
+10.8/13            172.30.97.78       UGSc            0        0   utun1
+10.11/16           172.30.97.78       UGSc            0        0   utun1
+10.16/12           172.30.97.78       UGSc            0        0   utun1
+10.32/11           172.30.97.78       UGSc            0        0   utun1
+10.64/12           172.30.97.78       UGSc            0        0   utun1
+10.80/13           172.30.97.78       UGSc            0        0   utun1
+10.88/15           172.30.97.78       UGSc            0        2   utun1
+10.90/16           172.30.97.78       UGSc            0        0   utun1
+10.91/17           172.30.97.78       UGSc            0        0   utun1
+10.91.128/23       172.30.97.78       UGSc            0        0   utun1
+10.91.137/24       172.30.97.78       UGSc            0        0   utun1
+169.254            link#9             UCS             0        0     en0      !
+172.17             172.30.97.78       UGSc            0        0   utun1
+172.18/15          172.30.97.78       UGSc            0        0   utun1
+172.20/14          172.30.97.78       UGSc            2        0   utun1
+172.20.1.1/32      172.30.97.78       UGSc            1        0   utun1
+172.20.1.2/32      172.30.97.78       UGSc            0        0   utun1
+172.24/14          172.30.97.78       UGSc            0        0   utun1
+172.28             172.30.97.78       UGSc            0        0   utun1
+172.30/15          172.30.97.78       UGSc            0        0   utun1
+172.30.97.78/32    127.0.0.1          UGSc           76        0     lo0
+239.255.255.250    1:0:5e:7f:ff:fa    UHmLWI          0       47     en0
+255.255.255.255/32 link#9             UCS             0        0     en0      !
+...
+```
