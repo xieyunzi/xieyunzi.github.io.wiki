@@ -1,6 +1,7 @@
 ## tunneling
 
 [Tunneling_protocol](https://en.wikipedia.org/wiki/Tunneling_protocol)
+[VPN - Virtual Private Networking (video)](https://www.youtube.com/watch?v=q4P4BjjXghQ)
 
 ## 😁
 
@@ -77,4 +78,48 @@ default            192.168.51.1       UGSc           71        0     en0
 239.255.255.250    1:0:5e:7f:ff:fa    UHmLWI          0       47     en0
 255.255.255.255/32 link#9             UCS             0        0     en0      !
 ...
+```
+
+### ip route
+```
+vagrant@vagrant:~$ ip route | sed s#default#0.0.0.0/0#
+0.0.0.0/0 via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15
+10.0.2.2 dev eth0 proto dhcp scope link src 10.0.2.15 metric 100
+192.168.160.0/24 dev eth1 proto kernel scope link src 192.168.160.160
+
+
+
+vagrant@vagrant:~$ sudo tcpdump -i any -en icmp
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
+
+# ping 127.1.23.33
+
+07:44:16.439069  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.1.23.33: ICMP echo request, id 4372, seq 1, length 64
+07:44:16.439083  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.1.23.33 > 127.0.0.1: ICMP echo reply, id 4372, seq 1, length 64
+07:44:17.440912  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.1.23.33: ICMP echo request, id 4372, seq 2, length 64
+07:44:17.440923  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.1.23.33 > 127.0.0.1: ICMP echo reply, id 4372, seq 2, length 64
+07:44:18.448420  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.1.23.33: ICMP echo request, id 4372, seq 3, length 64
+07:44:18.448431  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.1.23.33 > 127.0.0.1: ICMP echo reply, id 4372, seq 3, length 64
+
+# ping baidu.com
+
+07:45:03.310642 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15 > 123.125.114.144: ICMP echo request, id 4373, seq 1, length 64
+07:45:03.320940  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 100: 123.125.114.144 > 10.0.2.15: ICMP echo reply, id 4373, seq 1, length 64
+07:45:04.311986 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15 > 123.125.114.144: ICMP echo request, id 4373, seq 2, length 64
+07:45:04.325275  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 100: 123.125.114.144 > 10.0.2.15: ICMP echo reply, id 4373, seq 2, length 64
+07:45:05.313184 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15 > 123.125.114.144: ICMP echo request, id 4373, seq 3, length 64
+07:45:05.325408  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 100: 123.125.114.144 > 10.0.2.15: ICMP echo reply, id 4373, seq 3, length 64
+
+# ping 127.0.0.1
+
+07:45:37.535926  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo request, id 4374, seq 1, length 64
+07:45:37.536283  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 4374, seq 1, length 64
+07:45:38.537091  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo request, id 4374, seq 2, length 64
+07:45:38.537106  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 4374, seq 2, length 64
+07:45:39.539065  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo request, id 4374, seq 3, length 64
+07:45:39.539082  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 4374, seq 3, length 64
+07:45:40.540960  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo request, id 4374, seq 4, length 64
+07:45:40.540976  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 4374, seq 4, length 64
 ```
