@@ -80,7 +80,8 @@ default            192.168.51.1       UGSc           71        0     en0
 ...
 ```
 
-### ip route
+## ping packet && ip route
+
 ```
 vagrant@vagrant:~$ ip route | sed s#default#0.0.0.0/0#
 0.0.0.0/0 via 10.0.2.2 dev eth0 proto dhcp src 10.0.2.15 metric 100
@@ -89,10 +90,10 @@ vagrant@vagrant:~$ ip route | sed s#default#0.0.0.0/0#
 192.168.160.0/24 dev eth1 proto kernel scope link src 192.168.160.160
 
 
-
 vagrant@vagrant:~$ sudo tcpdump -i any -en icmp
 tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
 listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
+
 
 # ping 127.1.23.33
 
@@ -103,6 +104,7 @@ listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
 07:44:18.448420  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.1.23.33: ICMP echo request, id 4372, seq 3, length 64
 07:44:18.448431  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.1.23.33 > 127.0.0.1: ICMP echo reply, id 4372, seq 3, length 64
 
+
 # ping baidu.com
 
 07:45:03.310642 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15 > 123.125.114.144: ICMP echo request, id 4373, seq 1, length 64
@@ -111,6 +113,7 @@ listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
 07:45:04.325275  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 100: 123.125.114.144 > 10.0.2.15: ICMP echo reply, id 4373, seq 2, length 64
 07:45:05.313184 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15 > 123.125.114.144: ICMP echo request, id 4373, seq 3, length 64
 07:45:05.325408  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 100: 123.125.114.144 > 10.0.2.15: ICMP echo reply, id 4373, seq 3, length 64
+
 
 # ping 127.0.0.1
 
@@ -122,4 +125,45 @@ listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
 07:45:39.539082  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 4374, seq 3, length 64
 07:45:40.540960  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo request, id 4374, seq 4, length 64
 07:45:40.540976  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 4374, seq 4, length 64
+```
+
+## ping packet && dns query
+
+```
+vagrant@vagrant:~$ cat /etc/resolv.conf
+nameserver 127.0.0.53
+
+
+vagrant@vagrant:~$ ping baidu.com
+PING baidu.com (220.181.57.216) 56(84) bytes of data.
+64 bytes from 220.181.57.216 (220.181.57.216): icmp_seq=1 ttl=63 time=13.0 ms
+64 bytes from 220.181.57.216 (220.181.57.216): icmp_seq=2 ttl=63 time=14.5 ms
+--- baidu.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+
+
+vagrant@vagrant:~$ sudo tcpdump -i any -en port not 54618 and port not 22
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on any, link-type LINUX_SLL (Linux cooked), capture size 262144 bytes
+12:38:35.834471  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo request, id 4495, seq 1, length 64
+12:38:35.834507  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 100: 127.0.0.1 > 127.0.0.1: ICMP echo reply, id 4495, seq 1, length 64
+
+12:38:43.418892  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 71: 127.0.0.1.52808 > 127.0.0.53.53: 11738+ A? baidu.com. (27)
+12:38:43.419218 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 82: 10.0.2.15.50140 > 10.0.2.3.53: 34655+ [1au] A? baidu.com. (38)
+12:38:43.422245  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 71: 127.0.0.1.52808 > 127.0.0.53.53: 17895+ AAAA? baidu.com. (27)
+12:38:43.422777 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 82: 10.0.2.15.56972 > 10.0.2.3.53: 13616+ [1au] AAAA? baidu.com. (38)
+12:38:43.470792  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 114: 10.0.2.3.53 > 10.0.2.15.50140: 34655 2/0/1 A 220.181.57.216, A 123.125.114.144 (70)
+12:38:43.471191  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 103: 127.0.0.53.53 > 127.0.0.1.52808: 11738 2/0/0 A 220.181.57.216, A 123.125.114.144 (59)
+12:38:43.471304  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 125: 10.0.2.3.53 > 10.0.2.15.56972: 13616 0/1/1 (81)
+12:38:43.471398  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 71: 127.0.0.53.53 > 127.0.0.1.52808: 17895 0/0/0 (27)
+12:38:43.474197 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15 > 220.181.57.216: ICMP echo request, id 4496, seq 1, length 64
+12:38:43.487218  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 100: 220.181.57.216 > 10.0.2.15: ICMP echo reply, id 4496, seq 1, length 64
+12:38:43.488442  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 89: 127.0.0.1.46480 > 127.0.0.53.53: 14254+ PTR? 216.57.181.220.in-addr.arpa. (45)
+12:38:43.488972 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15.33001 > 10.0.2.3.53: 38580+ [1au] PTR? 216.57.181.220.in-addr.arpa. (56)
+12:38:43.540091  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 181: 10.0.2.3.53 > 10.0.2.15.33001: 38580 NXDomain 0/1/1 (137)
+12:38:43.541147 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 89: 10.0.2.15.33001 > 10.0.2.3.53: 38580+ PTR? 216.57.181.220.in-addr.arpa. (45)
+12:38:43.590429  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 170: 10.0.2.3.53 > 10.0.2.15.33001: 38580 NXDomain 0/1/0 (126)
+12:38:43.590930  In 00:00:00:00:00:00 ethertype IPv4 (0x0800), length 89: 127.0.0.53.53 > 127.0.0.1.46480: 14254 NXDomain 0/0/0 (45)
+12:38:44.476282 Out 08:00:27:0c:01:0d ethertype IPv4 (0x0800), length 100: 10.0.2.15 > 220.181.57.216: ICMP echo request, id 4496, seq 2, length 64
+12:38:44.490789  In 52:54:00:12:35:02 ethertype IPv4 (0x0800), length 100: 220.181.57.216 > 10.0.2.15: ICMP echo reply, id 4496, seq 2, length 64
 ```
