@@ -1,0 +1,12 @@
+- https://github.com/secdev/scapy
+- https://gist.github.com/xieyunzi/a24e407627ca01f6aa616a04bc4eca7b
+- https://scapy.net/
+- https://github.com/z3APA3A/3proxy
+
+- private ip
+  - https://en.wikipedia.org/wiki/Reserved_IP_addresses
+- dns over socks5
+  - socks5
+    - https://www.ietf.org/rfc/rfc1928.txt
+    - DNS
+      - https://github.com/secdev/scapy/blob/master/scapy/contrib/socks.py

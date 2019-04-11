@@ -3,6 +3,9 @@
 - [Tunneling_protocol](https://en.wikipedia.org/wiki/Tunneling_protocol)
 - [VPN - Virtual Private Networking (video)](https://www.youtube.com/watch?v=q4P4BjjXghQ)
 - https://github.com/saminiir/level-ip
+- Scapy: the Python-based interactive packet manipulation program & library. https://github.com/secdev/scapy
+- A command-line network packet crafting and injection utility https://github.com/troglobit/nemesis
+- a network packet capture compiler https://github.com/secureworks/flowsynth
 
 ## 😁
 
