@@ -15,6 +15,16 @@
     sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
     proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
 
+### get dynamic linked libraries
+
+```
+ldd <executable file>
+# or
+strace <command> 2>&1 | grep openat
+# strace ls 2>&1 | grep openat
+# https://askubuntu.com/questions/625224/how-to-redirect-stderr-to-a-file
+```
+
 ### Basic form of shell:
 
     while (read command) {
